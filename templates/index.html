@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Detection System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>AI-Based Fraud Detection System</h1>
+
+        <form method="POST">
+            <input type="number" name="amount" placeholder="Transaction Amount" required>
+            <input type="number" name="hour" placeholder="Transaction Hour (0-23)" required>
+            <input type="number" name="count" placeholder="Transactions Today" required>
+            
+            <select name="foreign">
+                <option value="0">Domestic Transaction</option>
+                <option value="1">Foreign Transaction</option>
+            </select>
+
+            <button type="submit">Check Transaction</button>
+        </form>
+
+        {% if result %}
+            <h2>{{ result }}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>
